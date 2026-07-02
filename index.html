@@ -1,0 +1,2099 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OrthoNow | Specialized Orthopedic Urgent Care</title>
+    <meta name="description"
+        content="Get immediate treatment for bone, joint, and muscle pain. Walk-ins welcome, board-certified orthopedic specialists, 15-minute average wait. Book same-day slots.">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --color-primary: #0ea5e9;
+            --color-primary-hover: #0284c7;
+            --color-primary-light: rgba(14, 165, 233, 0.08);
+            --color-accent: #0d9488;
+            --color-accent-light: rgba(13, 148, 136, 0.08);
+            --color-success: #10b981;
+            --color-success-light: rgba(16, 185, 129, 0.1);
+            --color-warning: #f59e0b;
+            --border-color: #e2e8f0;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+            --card-shadow-hover: 0 20px 25px -5px rgba(14, 165, 233, 0.15), 0 10px 10px -5px rgba(14, 165, 233, 0.05);
+            --transition-speed: 0.3s;
+            --font-headings: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            --border-radius: 16px;
+            --glass-bg: rgba(255, 255, 255, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --glass-blur: 16px;
+            --container-max: 1200px;
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: #0b0f19;
+            --bg-secondary: #111827;
+            --bg-tertiary: #1f2937;
+            --text-primary: #f9fafb;
+            --text-secondary: #d1d5db;
+            --text-muted: #9ca3af;
+            --color-primary: #38bdf8;
+            --color-primary-hover: #0ea5e9;
+            --color-primary-light: rgba(56, 189, 248, 0.15);
+            --color-accent: #2dd4bf;
+            --color-accent-light: rgba(45, 212, 191, 0.15);
+            --border-color: #374151;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3), 0 8px 10px -6px rgba(0, 0, 0, 0.3);
+            --card-shadow-hover: 0 20px 25px -5px rgba(56, 189, 248, 0.25), 0 10px 10px -5px rgba(56, 189, 248, 0.1);
+            --glass-bg: rgba(17, 24, 39, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.05);
+        }
+
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            transition: background-color var(--transition-speed), color var(--transition-speed);
+            overflow-x: hidden;
+        }
+
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--font-headings);
+            font-weight: 700;
+            line-height: 1.25;
+            color: var(--text-primary);
+        }
+
+        p {
+            color: var(--text-secondary);
+        }
+
+
+        .bg-gradient-mesh {
+            position: absolute;
+            top: -10%;
+            left: -10%;
+            width: 120%;
+            height: 100vh;
+            background: radial-gradient(circle at 10% 20%, var(--color-primary-light) 0%, transparent 40%),
+                radial-gradient(circle at 90% 80%, var(--color-accent-light) 0%, transparent 40%);
+            z-index: -1;
+            pointer-events: none;
+        }
+
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            border: none;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(14, 165, 233, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(14, 165, 233, 0.45);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+            background-color: var(--color-primary-light);
+        }
+
+
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            background-color: var(--glass-bg);
+            backdrop-filter: blur(var(--glass-blur));
+            -webkit-backdrop-filter: blur(var(--glass-blur));
+            border-bottom: 1px solid var(--glass-border);
+            padding: 16px 0;
+            transition: all var(--transition-speed);
+        }
+
+        .nav-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 24px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .logo-svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: url(#logoGradient);
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .phone-link {
+            font-weight: 700;
+            color: var(--color-primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 15px;
+        }
+
+        .phone-link:hover {
+            color: var(--color-primary-hover);
+        }
+
+
+        .theme-toggle-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text-primary);
+            padding: 8px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background-color var(--transition-speed);
+        }
+
+        .theme-toggle-btn:hover {
+            background-color: var(--bg-tertiary);
+        }
+
+        .theme-toggle-btn svg {
+            width: 24px;
+            height: 24px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+
+        .hero-section {
+            padding: 80px 0 60px;
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--color-primary-light);
+            border: 1px solid var(--color-primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            color: var(--color-primary);
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-headline {
+            font-size: 52px;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, var(--text-primary) 50%, var(--color-primary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-subheadline {
+            font-size: 18px;
+            margin-bottom: 32px;
+            max-width: 600px;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 32px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .stat-val {
+            font-family: var(--font-headings);
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--color-primary);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: var(--text-muted);
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+
+        .form-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            box-shadow: var(--card-shadow);
+            transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .form-card:hover {
+            box-shadow: var(--card-shadow-hover);
+        }
+
+        .form-title {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .form-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+        }
+
+        .form-group {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-secondary);
+        }
+
+        .input-wrapper {
+            position: relative;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 14px 16px 14px 44px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            font-size: 15px;
+            transition: border-color var(--transition-speed), background-color var(--transition-speed);
+            outline: none;
+        }
+
+        .form-input:focus {
+            border-color: var(--color-primary);
+            background-color: var(--bg-secondary);
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-muted);
+            fill: none;
+            stroke-width: 2;
+            pointer-events: none;
+        }
+
+        .form-input:focus+.input-icon {
+            stroke: var(--color-primary);
+        }
+
+
+        .error-message {
+            font-size: 12px;
+            color: #ef4444;
+            margin-top: 4px;
+            display: none;
+        }
+
+        .has-error .form-input {
+            border-color: #ef4444;
+        }
+
+        .has-error .error-message {
+            display: block;
+        }
+
+
+        .form-success-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: var(--bg-secondary);
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 32px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .form-success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-icon-wrapper {
+            width: 72px;
+            height: 72px;
+            background-color: var(--color-success-light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .success-icon-wrapper svg {
+            width: 36px;
+            height: 36px;
+            stroke: var(--color-success);
+            fill: none;
+            stroke-width: 3;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .success-title {
+            font-size: 26px;
+            margin-bottom: 12px;
+        }
+
+        .success-text {
+            font-size: 15px;
+            color: var(--text-secondary);
+            max-width: 300px;
+            margin-bottom: 24px;
+        }
+
+
+        .symptom-section {
+            padding: 80px 0;
+            background-color: var(--bg-tertiary);
+            transition: background-color var(--transition-speed);
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 48px;
+        }
+
+        .section-title {
+            font-size: 38px;
+            margin-bottom: 16px;
+        }
+
+        .section-subtitle {
+            font-size: 16px;
+        }
+
+        .symptom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+
+        .symptom-cards {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .symptom-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            cursor: pointer;
+            transition: all var(--transition-speed);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+            text-align: center;
+        }
+
+        .symptom-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--color-primary);
+            box-shadow: var(--card-shadow);
+        }
+
+        .symptom-card.active {
+            border-color: var(--color-primary);
+            background-color: var(--color-primary-light);
+            box-shadow: 0 0 0 2px var(--color-primary);
+        }
+
+        .symptom-card-icon {
+            width: 48px;
+            height: 48px;
+            fill: none;
+            stroke: var(--text-secondary);
+            stroke-width: 1.5;
+            transition: stroke var(--transition-speed);
+        }
+
+        .symptom-card.active .symptom-card-icon {
+            stroke: var(--color-primary);
+        }
+
+        .symptom-card-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+
+        .symptom-detail-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--card-shadow);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .symptom-detail-header {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .symptom-detail-badge {
+            background-color: var(--color-primary-light);
+            color: var(--color-primary);
+            padding: 6px 12px;
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .symptom-detail-title {
+            font-size: 28px;
+        }
+
+        .symptom-detail-desc {
+            font-size: 16px;
+            margin-bottom: 24px;
+            line-height: 1.7;
+        }
+
+        .symptom-care-stat {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+        }
+
+        .symptom-care-circle {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--color-accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .symptom-care-circle svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-accent);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .symptom-care-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .symptom-care-bold {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--text-primary);
+        }
+
+        .symptom-care-label {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+
+        .trust-section {
+            padding: 80px 0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 32px;
+            transition: all var(--transition-speed);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--color-primary);
+            box-shadow: var(--card-shadow);
+        }
+
+        .feature-icon-wrapper {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            background-color: var(--color-primary-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .feature-icon-wrapper svg {
+            width: 28px;
+            height: 28px;
+            stroke: var(--color-primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .feature-title {
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .feature-desc {
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+
+        .insurance-grid {
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            gap: 32px;
+            border-top: 1px solid var(--border-color);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 0;
+            opacity: 0.8;
+        }
+
+        .insurance-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--text-muted);
+            font-family: var(--font-headings);
+            font-weight: 700;
+            font-size: 18px;
+            transition: color var(--transition-speed);
+        }
+
+        .insurance-logo:hover {
+            color: var(--text-primary);
+        }
+
+        .insurance-logo svg {
+            width: 32px;
+            height: 32px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 2;
+        }
+
+
+        .testimonials-section {
+            background-color: var(--bg-tertiary);
+            padding: 80px 0;
+            transition: background-color var(--transition-speed);
+        }
+
+        .testimonial-slider-container {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .testimonial-wrapper {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .testimonial-slide {
+            min-width: 100%;
+            padding: 0 16px;
+            box-sizing: border-box;
+        }
+
+        .testimonial-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            padding: 48px;
+            box-shadow: var(--card-shadow);
+            text-align: center;
+            position: relative;
+        }
+
+        .quote-icon {
+            font-size: 64px;
+            line-height: 1;
+            font-family: var(--font-headings);
+            color: var(--color-primary-light);
+            position: absolute;
+            top: 24px;
+            left: 32px;
+        }
+
+        .testimonial-stars {
+            display: flex;
+            justify-content: center;
+            gap: 4px;
+            margin-bottom: 24px;
+            color: var(--color-warning);
+        }
+
+        .testimonial-stars svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        .testimonial-text {
+            font-size: 18px;
+            line-height: 1.7;
+            font-style: italic;
+            margin-bottom: 28px;
+            color: var(--text-secondary);
+        }
+
+        .testimonial-author {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .author-name {
+            font-weight: 700;
+            font-size: 16px;
+        }
+
+        .author-meta {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 16px;
+            margin-top: 32px;
+        }
+
+        .slider-arrow {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all var(--transition-speed);
+        }
+
+        .slider-arrow:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .slider-arrow svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .slider-dots {
+            display: flex;
+            gap: 8px;
+        }
+
+        .slider-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--border-color);
+            cursor: pointer;
+            transition: all var(--transition-speed);
+        }
+
+        .slider-dot.active {
+            background-color: var(--color-primary);
+            width: 24px;
+            border-radius: 4px;
+        }
+
+        /* FAQ Accordion Section */
+        .faq-section {
+            padding: 80px 0;
+        }
+
+        .faq-list {
+            max-width: 800px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .faq-item {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: all var(--transition-speed);
+        }
+
+        .faq-header {
+            padding: 24px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .faq-header svg {
+            width: 20px;
+            height: 20px;
+            stroke: var(--text-secondary);
+            fill: none;
+            stroke-width: 2;
+            transition: transform var(--transition-speed);
+        }
+
+        .faq-item.active {
+            border-color: var(--color-primary);
+            box-shadow: var(--card-shadow);
+        }
+
+        .faq-item.active .faq-header svg {
+            transform: rotate(180deg);
+            stroke: var(--color-primary);
+        }
+
+        .faq-body {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-content {
+            padding: 0 24px 24px;
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+
+        footer {
+            background-color: var(--bg-secondary);
+            border-top: 1px solid var(--border-color);
+            padding: 60px 0 30px;
+            transition: background-color var(--transition-speed);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-about {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .footer-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-family: var(--font-headings);
+            font-weight: 800;
+            font-size: 22px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .footer-desc {
+            font-size: 14px;
+            max-width: 400px;
+        }
+
+        .footer-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            font-size: 14px;
+        }
+
+        .footer-info-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+        }
+
+        .footer-info-item svg {
+            width: 18px;
+            height: 18px;
+            stroke: var(--color-primary);
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .emergency-banner {
+            background-color: rgba(239, 68, 68, 0.08);
+            border: 1px solid rgba(239, 68, 68, 0.2);
+            color: #ef4444;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 13px;
+            font-weight: 500;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .emergency-banner svg {
+            width: 20px;
+            height: 20px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+            flex-shrink: 0;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid var(--border-color);
+            padding-top: 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 56px;
+            }
+
+            .hero-headline {
+                font-size: 44px;
+            }
+
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 40px 0;
+            }
+
+            .hero-headline {
+                font-size: 36px;
+            }
+
+            .hero-subheadline {
+                font-size: 16px;
+            }
+
+            .symptom-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .testimonial-card {
+                padding: 32px 24px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+
+            .hero-headline {
+                font-size: 32px;
+            }
+
+            .hero-stats {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .symptom-cards {
+                grid-template-columns: 1fr;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-bottom {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+
+    <svg style="position: absolute; width: 0; height: 0; pointer-events: none;">
+        <defs>
+            <linearGradient id="logoGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0ea5e9" />
+                <stop offset="100%" stop-color="#0d9488" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+
+    <div class="bg-gradient-mesh"></div>
+
+
+    <header>
+        <div class="container nav-wrapper">
+            <a href="#" class="logo">
+                <svg class="logo-svg" viewBox="0 0 36 36">
+                    <circle cx="18" cy="18" r="16" stroke="url(#logoGradient)" stroke-width="2.5" stroke-dasharray="80"
+                        stroke-dashoffset="10" />
+                    <path d="M18 10v16M10 18h16" stroke="url(#logoGradient)" stroke-width="3.5"
+                        stroke-linecap="round" />
+                </svg>
+                OrthoNow
+            </a>
+            <div class="nav-actions">
+                <a href="tel:8005556784" class="phone-link">
+                    <svg style="width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 2;"
+                        viewBox="0 0 24 24">
+                        <path
+                            d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                    </svg>
+                    <span>(800) 555-ORTHO</span>
+                </a>
+                <button class="theme-toggle-btn" id="themeToggle" aria-label="Toggle Dark/Light Mode">
+
+                    <svg id="sunIcon" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="5" />
+                        <path
+                            d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" />
+                    </svg>
+
+                    <svg id="moonIcon" style="display: none;" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <section class="hero-section">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <span>⚡ Same-Day Orthopedic Specialist Care</span>
+                    </div>
+                    <h1 class="hero-headline">Walk In with Pain.<br>Walk Out with a Plan.</h1>
+                    <p class="hero-subheadline">
+                        Skip the hours-long general Emergency Room wait. Connect directly with board-certified
+                        orthopedic specialists for rapid bone, joint, ligament, and muscle care.
+                    </p>
+                    <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+                        <a href="#symptom-selector" class="btn btn-outline">Check Your Symptoms</a>
+                        <a href="#booking-form" class="btn btn-primary">Book Same-Day Visit</a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <span class="stat-val">15m</span>
+                            <span class="stat-label">Average Wait</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">
+                                4.9
+                                <svg style="width: 20px; height: 20px; fill: var(--color-warning);" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                </svg>
+                            </span>
+                            <span class="stat-label">Patient Rating</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-val">100%</span>
+                            <span class="stat-label">Orthopedic Specialists</span>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div id="booking-form" class="form-card">
+
+                    <div class="form-success-overlay" id="formSuccess">
+                        <div class="success-icon-wrapper">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="20 6 9 17 4 12" />
+                            </svg>
+                        </div>
+                        <h3 class="success-title">Slot Reserved!</h3>
+                        <p class="success-text" id="successMsg">
+                            Thank you. Our nurse coordinator will call you in the next 15 minutes to confirm your clinic
+                            arrival slot.
+                        </p>
+                        <button class="btn btn-outline" style="padding: 10px 20px; font-size: 14px;"
+                            onclick="resetForm()">Request Another Slot</button>
+                    </div>
+
+                    <h3 class="form-title">Request Immediate Care</h3>
+                    <p class="form-subtitle">Fill out the details below to lock in a slot for today.</p>
+
+                    <form id="appointmentForm" novalidate>
+                        <div class="form-group" id="nameGroup">
+                            <label class="form-label" for="fullName">Full Name</label>
+                            <div class="input-wrapper">
+                                <input type="text" class="form-input" id="fullName" placeholder="John Doe" required>
+                                <svg class="input-icon" viewBox="0 0 24 24">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
+                                    <circle cx="12" cy="7" r="4" />
+                                </svg>
+                            </div>
+                            <span class="error-message" id="nameError">Please enter your full name (minimum 2
+                                characters).</span>
+                        </div>
+
+                        <div class="form-group" id="phoneGroup">
+                            <label class="form-label" for="phone">Phone Number</label>
+                            <div class="input-wrapper">
+                                <input type="tel" class="form-input" id="phone" placeholder="(555) 000-0000" required>
+                                <svg class="input-icon" viewBox="0 0 24 24">
+                                    <path
+                                        d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                                </svg>
+                            </div>
+                            <span class="error-message" id="phoneError">Please enter a valid 10-digit phone
+                                number.</span>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label" for="symptomSelect">Primary Area of Concern</label>
+                            <div class="input-wrapper">
+                                <select class="form-input" id="symptomSelect"
+                                    style="padding-left: 16px; cursor: pointer; appearance: none; -webkit-appearance: none;">
+                                    <option value="knee">Knee Injury / Pain</option>
+                                    <option value="shoulder">Shoulder Injury / Pain</option>
+                                    <option value="spine">Spine & Lower Back</option>
+                                    <option value="hand-wrist">Hand, Wrist, or Elbow</option>
+                                    <option value="foot-ankle">Foot or Ankle Injury</option>
+                                    <option value="general">Other Bone/Joint/Muscle Pain</option>
+                                </select>
+                                <svg style="position: absolute; right: 16px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; pointer-events: none; stroke: var(--text-muted); fill: none; stroke-width: 2.5;"
+                                    viewBox="0 0 24 24">
+                                    <polyline points="6 9 12 15 18 9" />
+                                </svg>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;"
+                            id="submitBtn">
+                            <span id="btnText">Request Same-Day Slot</span>
+                            <svg id="btnLoader"
+                                style="display: none; width: 20px; height: 20px; animation: spin 1s linear infinite; stroke: #fff; fill: none; stroke-width: 3;"
+                                viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" stroke="rgba(255,255,255,0.2)" />
+                                <path d="M4 12a8 8 0 0 1 8-8" />
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="symptom-selector" class="symptom-section">
+            <div class="container">
+                <div class="section-header">
+                    <span
+                        style="color: var(--color-primary); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Interactive
+                        Guide</span>
+                    <h2 class="section-title">Where Does It Hurt?</h2>
+                    <p class="section-subtitle">Select an area to explore what injuries we treat, our specialized
+                        solutions, and typical recovery metrics.</p>
+                </div>
+
+                <div class="symptom-grid">
+
+                    <div class="symptom-cards">
+                        <div class="symptom-card active" data-symptom="knee">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <ellipse cx="12" cy="6" rx="3" ry="4" stroke="currentColor" />
+                                <path d="M12 10v6M9 16c0-2 2-3 3-3s3 1 3 3M12 16v6" />
+                            </svg>
+                            <span class="symptom-card-title">Knee Joint</span>
+                        </div>
+                        <div class="symptom-card" data-symptom="shoulder">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <path d="M5 9c2-2 4-2 6-1s3 3 5 3 4-2 4-2M12 6a2 2 0 1 0 0-4 2 2 0 0 0 0 4z" />
+                                <path d="M6 9v12M18 10v11" />
+                            </svg>
+                            <span class="symptom-card-title">Shoulder & Arm</span>
+                        </div>
+                        <div class="symptom-card" data-symptom="spine">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <path d="M12 3v18M8 6h8M6 10h12M7 14h10M9 18h6" />
+                            </svg>
+                            <span class="symptom-card-title">Spine & Back</span>
+                        </div>
+                        <div class="symptom-card" data-symptom="hand-wrist">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <path
+                                    d="M18 14V8a3 3 0 0 0-6 0v6M12 12V6a3 3 0 0 0-6 0v10M6 16v-7a3 3 0 0 0-6 0v9a8 8 0 0 0 8 8h6a4 4 0 0 0 4-4v-4z" />
+                            </svg>
+                            <span class="symptom-card-title">Hand & Wrist</span>
+                        </div>
+                        <div class="symptom-card" data-symptom="foot-ankle">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <path d="M4 4v8c0 4 3 7 7 7h4c3 0 5-2 5-5V4" />
+                                <path d="M10 11h4M12 8v6" />
+                            </svg>
+                            <span class="symptom-card-title">Foot & Ankle</span>
+                        </div>
+                        <div class="symptom-card" data-symptom="general">
+                            <svg class="symptom-card-icon" viewBox="0 0 24 24">
+                                <path d="M18.36 6.64a9 9 0 1 1-12.73 0M12 2v10" />
+                            </svg>
+                            <span class="symptom-card-title">Other Areas</span>
+                        </div>
+                    </div>
+
+
+                    <div class="symptom-detail-card" id="symptomDetailContainer">
+                        <div class="symptom-detail-header">
+                            <span class="symptom-detail-badge" id="symptomBadge">Knee Specialists</span>
+                        </div>
+                        <h3 class="symptom-detail-title" id="symptomTitle">Knee Pain & Injuries</h3>
+                        <p class="symptom-detail-desc" id="symptomDesc">
+                            We treat ACL/MCL tears, meniscus tears, patellar instability, arthritis flare-ups, and
+                            sudden sports injuries. Get on-site digital X-rays or diagnostic ultrasounds, followed by
+                            custom bracing or non-surgical regenerative treatments immediately.
+                        </p>
+                        <div class="symptom-care-stat">
+                            <div class="symptom-care-circle">
+                                <svg viewBox="0 0 24 24">
+                                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                                </svg>
+                            </div>
+                            <div class="symptom-care-info">
+                                <span class="symptom-care-bold" id="symptomTimeText">Within 30 minutes</span>
+                                <span class="symptom-care-label">Target diagnostic scan time</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="trust-section">
+            <div class="container">
+                <div class="section-header">
+                    <span
+                        style="color: var(--color-primary); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Why
+                        OrthoNow</span>
+                    <h2 class="section-title">The Urgent Care Alternative</h2>
+                    <p class="section-subtitle">Why patients bypass traditional emergency rooms to receive treatment
+                        with us.</p>
+                </div>
+
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="12" r="10" />
+                                <polyline points="12 6 12 12 16 14" />
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">No Long Waits</h3>
+                        <p class="feature-desc">Skip hours of waiting in generic hospital emergency rooms. Our average
+                            door-to-specialist time is under 15 minutes.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
+                                <polyline points="22 4 12 14.01 9 11.01" />
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Certified Experts</h3>
+                        <p class="feature-desc">Be treated directly by orthopedic doctors and physician assistants, not
+                            general practitioners or interns.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="2" width="20" height="8" rx="2" ry="2" />
+                                <rect x="2" y="14" width="20" height="8" rx="2" ry="2" />
+                                <line x1="6" y1="6" x2="6.01" y2="6" />
+                                <line x1="6" y1="18" x2="6.01" y2="18" />
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">In-House Diagnostics</h3>
+                        <p class="feature-desc">Digital high-resolution X-Rays, musculoskeletal ultrasound, casting,
+                            splinting, and physical therapy all under one roof.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <div class="feature-icon-wrapper">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            </svg>
+                        </div>
+                        <h3 class="feature-title">Insurance Friendly</h3>
+                        <p class="feature-desc">We accept major commercial PPO plans, Medicare, and workers'
+                            compensation. Transparent self-pay rates are available.</p>
+                    </div>
+                </div>
+
+
+                <div class="insurance-grid">
+                    <div class="insurance-logo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" />
+                        </svg>
+                        <span>BlueCross BlueShield</span>
+                    </div>
+                    <div class="insurance-logo">
+                        <svg viewBox="0 0 24 24">
+                            <polygon points="12 2 2 22 22 22" />
+                        </svg>
+                        <span>Aetna PPO</span>
+                    </div>
+                    <div class="insurance-logo">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="2" />
+                            <path d="M9 17V7l6 10V7" />
+                        </svg>
+                        <span>Cigna Health</span>
+                    </div>
+                    <div class="insurance-logo">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M8 12h8M12 8v8" />
+                        </svg>
+                        <span>UnitedHealthcare</span>
+                    </div>
+                    <div class="insurance-logo">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        <span>Medicare Accepted</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="testimonials-section">
+            <div class="container">
+                <div class="section-header">
+                    <span
+                        style="color: var(--color-primary); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Patient
+                        Stories</span>
+                    <h2 class="section-title">Back in Action</h2>
+                    <p class="section-subtitle">Real feedback from patients who walked into OrthoNow for immediate
+                        orthopedic care.</p>
+                </div>
+
+                <div class="testimonial-slider-container">
+                    <div class="testimonial-wrapper" id="testimonialWrapper">
+
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">“</div>
+                                <div class="testimonial-stars">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </div>
+                                <p class="testimonial-text">
+                                    "I sprained my ankle severely playing soccer. The hospital ER estimated a 4-hour
+                                    wait time. I drove over to OrthoNow instead. Within 15 minutes I was seen by an
+                                    orthopedic PA, got my X-ray, and was fitted with a boot. Absolutely incredible
+                                    efficiency!"
+                                </p>
+                                <div class="testimonial-author">
+                                    <span class="author-name">Sarah Jenkins</span>
+                                    <span class="author-meta">Soccer Coach • Ankle Injury</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">“</div>
+                                <div class="testimonial-stars">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </div>
+                                <p class="testimonial-text">
+                                    "I had agonizing lower back pain and could barely stand. They took me in
+                                    immediately, did an assessment, explained the herniation clearly, and did targeted
+                                    decompression therapy. I walked out upright with a rehabilitation plan. Highly
+                                    recommend."
+                                </p>
+                                <div class="testimonial-author">
+                                    <span class="author-name">Marcus Vance</span>
+                                    <span class="author-meta">Architect • Back Treatment</span>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="testimonial-slide">
+                            <div class="testimonial-card">
+                                <div class="quote-icon">“</div>
+                                <div class="testimonial-stars">
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                    <svg viewBox="0 0 24 24">
+                                        <path
+                                            d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
+                                    </svg>
+                                </div>
+                                <p class="testimonial-text">
+                                    "As a carpenter, my hands are my livelihood. When I injured my wrist on a Saturday,
+                                    I panicked. OrthoNow was open, diagnosed a hairline fracture, casted it, and booked
+                                    my follow-up appointment within 45 minutes. Superb specialist care."
+                                </p>
+                                <div class="testimonial-author">
+                                    <span class="author-name">David K.</span>
+                                    <span class="author-meta">Carpenter • Wrist Fracture</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    <div class="slider-controls">
+                        <button class="slider-arrow" id="prevSlide" aria-label="Previous Testimonial">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="15 18 9 12 15 6" />
+                            </svg>
+                        </button>
+                        <div class="slider-dots" id="sliderDots">
+                            <div class="slider-dot active" data-slide="0"></div>
+                            <div class="slider-dot" data-slide="1"></div>
+                            <div class="slider-dot" data-slide="2"></div>
+                        </div>
+                        <button class="slider-arrow" id="nextSlide" aria-label="Next Testimonial">
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="9 18 15 12 9 6" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section class="faq-section">
+            <div class="container">
+                <div class="section-header">
+                    <span
+                        style="color: var(--color-primary); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: 1px;">Got
+                        Questions?</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
+                    <p class="section-subtitle">Everything you need to know about our orthopedic urgent care services.
+                    </p>
+                </div>
+
+                <div class="faq-list">
+                    <div class="faq-item">
+                        <div class="faq-header">
+                            Do I need an appointment or a referral?
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                No, you do not need an appointment or a referral. You can walk in at any time during our
+                                working hours. You can also reserve a slot online using our quick booking form to notify
+                                our clinical team of your arrival time.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-header">
+                            How is OrthoNow different from a standard Emergency Room?
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                Standard hospital emergency rooms treat general emergencies (heart attacks, respiratory
+                                issues, illnesses) and prioritize life-threatening cases, leading to long wait times for
+                                bone and joint pain. OrthoNow is fully dedicated to bone, joint, ligament, and muscle
+                                issues. You bypass the general ER queue and see an orthopedic specialist immediately.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-header">
+                            What types of injuries do you treat?
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                We treat sprains, strains, hairline fractures, joint dislocations, torn ligaments,
+                                sudden sports injuries, arthritis flare-ups, back pain, and tendonitis. We do not treat
+                                open/compound fractures or non-orthopedic emergencies.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <div class="faq-header">
+                            Is OrthoNow more expensive than an Emergency Room?
+                            <svg viewBox="0 0 24 24">
+                                <polyline points="6 9 12 15 18 9" />
+                            </svg>
+                        </div>
+                        <div class="faq-body">
+                            <div class="faq-content">
+                                No, OrthoNow is significantly less expensive than a traditional ER visit. An ER visit
+                                often incurs heavy facility fees and co-pays. OrthoNow is billed as urgent care, making
+                                it much more affordable. We are in-network with most major insurance providers.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+
+    <footer>
+        <div class="container">
+            <div class="emergency-banner">
+                <svg viewBox="0 0 24 24">
+                    <path
+                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                    <line x1="12" y1="9" x2="12" y2="13" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span><strong>Emergency Advisory:</strong> If you have an open bone fracture, severe bleeding, or
+                    suspect a life-threatening emergency, please call 911 or visit the nearest emergency room
+                    immediately.</span>
+            </div>
+
+            <div class="footer-grid">
+                <div class="footer-about">
+                    <a href="#" class="footer-logo">
+                        <svg class="logo-svg" viewBox="0 0 36 36" style="width: 28px; height: 28px;">
+                            <circle cx="18" cy="18" r="16" stroke="url(#logoGradient)" stroke-width="2.5"
+                                stroke-dasharray="80" stroke-dashoffset="10" />
+                            <path d="M18 10v16M10 18h16" stroke="url(#logoGradient)" stroke-width="3.5"
+                                stroke-linecap="round" />
+                        </svg>
+                        OrthoNow Urgent Care
+                    </a>
+                    <p class="footer-desc">Specialized immediate medical care for orthopedic injuries. Walk-in and skip
+                        the general Emergency Room wait time.</p>
+                </div>
+                <div class="footer-info">
+                    <div class="footer-info-item">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                        <span>100 Medical Center Plaza, Suite A, Healthville</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
+                            <line x1="16" y1="2" x2="16" y2="6" />
+                            <line x1="8" y1="2" x2="8" y2="6" />
+                            <line x1="3" y1="10" x2="21" y2="10" />
+                        </svg>
+                        <span>Open Daily: 8:00 AM - 9:00 PM (Including Weekends)</span>
+                    </div>
+                    <div class="footer-info-item">
+                        <svg viewBox="0 0 24 24">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
+                        </svg>
+                        <span>Direct Hotline: (800) 555-ORTHO</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <span>&copy; 2026 OrthoNow Immediate Care. All rights reserved.</span>
+                <span>Designed for immediate orthopedic patient support.</span>
+            </div>
+        </div>
+    </footer>
+
+
+    <style>
+        @keyframes spin {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+
+    <!-- JavaScript logic -->
+    <script>
+        // --- 1. Theme Management (Light / Dark Toggle) ---
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const sunIcon = document.getElementById('sunIcon');
+        const moonIcon = document.getElementById('moonIcon');
+
+        // Check if there is a saved user theme preference
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+            document.documentElement.setAttribute('data-theme', savedTheme);
+            updateThemeIcons(savedTheme);
+        }
+
+        themeToggleBtn.addEventListener('click', () => {
+            let currentTheme = document.documentElement.getAttribute('data-theme');
+            let newTheme = 'light';
+            if (!currentTheme || currentTheme === 'light') {
+                newTheme = 'dark';
+            }
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeIcons(newTheme);
+        });
+
+        function updateThemeIcons(theme) {
+            if (theme === 'dark') {
+                sunIcon.style.display = 'none';
+                moonIcon.style.display = 'block';
+            } else {
+                sunIcon.style.display = 'block';
+                moonIcon.style.display = 'none';
+            }
+        }
+
+        // --- 2. Interactive Symptom Selector Data Mapping & Toggle ---
+        const symptomData = {
+            knee: {
+                title: "Knee Pain & Injuries",
+                badge: "Knee Specialists",
+                desc: "We treat ACL/MCL tears, meniscus tears, patellar instability, arthritis flare-ups, and sudden sports injuries. Get on-site digital X-rays or diagnostic ultrasounds, followed by custom bracing or non-surgical regenerative treatments immediately.",
+                time: "Within 30 minutes",
+                dropdownValue: "knee"
+            },
+            shoulder: {
+                title: "Shoulder & Arm Injuries",
+                badge: "Shoulder Specialists",
+                desc: "Get fast treatment for rotator cuff strains, shoulder dislocations, clavicle fractures, bursitis, and tennis elbow. Our specialists provide quick immobilization, ultrasound-guided therapeutic injections, or splint casting same-day.",
+                time: "Within 25 minutes",
+                dropdownValue: "shoulder"
+            },
+            spine: {
+                title: "Spine & Back Care",
+                badge: "Spine Specialists",
+                desc: "Immediate relief for severe acute muscle spasms, sciatica flare-ups, spinal strain, and herniated disc symptoms. We offer diagnostics and non-surgical pain management interventions to restore your mobility immediately.",
+                time: "Within 45 minutes",
+                dropdownValue: "spine"
+            },
+            'hand-wrist': {
+                title: "Hand & Wrist Specialist Care",
+                badge: "Hand Specialists",
+                desc: "Immediate care for wrist sprains, carpal tunnel pain, finger dislocations, tendon lacerations, and fractures. Our on-site casting and splinting ensures your hand is safely stabilized in minutes.",
+                time: "Within 20 minutes",
+                dropdownValue: "hand-wrist"
+            },
+            'foot-ankle': {
+                title: "Foot & Ankle Urgent Care",
+                badge: "Ankle Specialists",
+                desc: "Walk in for severe ankle sprains, Achilles tendon inflammation, stress fractures, heel pain, and plantar fasciitis flare-ups. We provide custom boot fittings, casting, and digital scanning to get you back on your feet.",
+                time: "Within 20 minutes",
+                dropdownValue: "foot-ankle"
+            },
+            general: {
+                title: "General Orthopedic Concerns",
+                badge: "Immediate Care Specialists",
+                desc: "Have a muscle strain, joint pain, or suspected fracture not listed here? Our board-certified specialists diagnose and treat all musculoskeletal problems. Drop by for immediate consultation and physical assessment.",
+                time: "Within 15 minutes",
+                dropdownValue: "general"
+            }
+        };
+
+        const symptomCards = document.querySelectorAll('.symptom-card');
+        const symptomBadge = document.getElementById('symptomBadge');
+        const symptomTitle = document.getElementById('symptomTitle');
+        const symptomDesc = document.getElementById('symptomDesc');
+        const symptomTimeText = document.getElementById('symptomTimeText');
+        const symptomSelectDropdown = document.getElementById('symptomSelect');
+
+        symptomCards.forEach(card => {
+            card.addEventListener('click', () => {
+                // Remove active class from all
+                symptomCards.forEach(c => c.classList.remove('active'));
+
+                // Add to current card
+                card.classList.add('active');
+
+                // Update detail card content
+                const symptomKey = card.getAttribute('data-symptom');
+                const data = symptomData[symptomKey];
+
+                if (data) {
+                    // Smooth fade effect transition
+                    const container = document.getElementById('symptomDetailContainer');
+                    container.style.opacity = '0.3';
+                    container.style.transform = 'translateY(4px)';
+
+                    setTimeout(() => {
+                        symptomBadge.textContent = data.badge;
+                        symptomTitle.textContent = data.title;
+                        symptomDesc.textContent = data.desc;
+                        symptomTimeText.textContent = data.time;
+
+                        // Select dropdown corresponding to clicked symptom
+                        symptomSelectDropdown.value = data.dropdownValue;
+
+                        container.style.opacity = '1';
+                        container.style.transform = 'translateY(0)';
+                    }, 150);
+                }
+            });
+        });
+
+        // Sync dropdown change back to interactive symptom active card
+        symptomSelectDropdown.addEventListener('change', (e) => {
+            const dropdownVal = e.target.value;
+            const targetCard = document.querySelector(`.symptom-card[data-symptom="${dropdownVal}"]`);
+            if (targetCard) {
+                targetCard.click();
+            }
+        });
+
+        // --- 3. Name & Phone Validation + Form Simulation ---
+        const appointmentForm = document.getElementById('appointmentForm');
+        const fullNameInput = document.getElementById('fullName');
+        const phoneInput = document.getElementById('phone');
+        const nameGroup = document.getElementById('nameGroup');
+        const phoneGroup = document.getElementById('phoneGroup');
+        const formSuccessOverlay = document.getElementById('formSuccess');
+        const successMsg = document.getElementById('successMsg');
+        const submitBtn = document.getElementById('submitBtn');
+        const btnText = document.getElementById('btnText');
+        const btnLoader = document.getElementById('btnLoader');
+
+        // Clean character validator for Name input
+        fullNameInput.addEventListener('input', () => {
+            validateName();
+        });
+
+        // Auto-formatter for Phone number input: (XXX) XXX-XXXX
+        phoneInput.addEventListener('input', (e) => {
+            let input = e.target.value.replace(/\D/g, ''); // strip non-digits
+            if (input.length > 10) input = input.substring(0, 10);
+
+            let formatted = '';
+            if (input.length > 0) {
+                formatted += '(' + input.substring(0, 3);
+            }
+            if (input.length > 3) {
+                formatted += ') ' + input.substring(3, 6);
+            }
+            if (input.length > 6) {
+                formatted += '-' + input.substring(6, 10);
+            }
+            e.target.value = formatted;
+            validatePhone();
+        });
+
+        function validateName() {
+            const nameVal = fullNameInput.value.trim();
+            if (nameVal.length < 2) {
+                nameGroup.classList.add('has-error');
+                return false;
+            } else {
+                nameGroup.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        function validatePhone() {
+            const rawPhone = phoneInput.value.replace(/\D/g, '');
+            if (rawPhone.length !== 10) {
+                phoneGroup.classList.add('has-error');
+                return false;
+            } else {
+                phoneGroup.classList.remove('has-error');
+                return true;
+            }
+        }
+
+        // Submit event listener for GTM tracking and form submission
+        appointmentForm.addEventListener('submit', (e) => {
+            // 1. Prevent default page reload
+            e.preventDefault();
+
+            // 2. Validate form inputs
+            const isNameValid = validateName();
+            const isPhoneValid = validatePhone();
+
+            if (isNameValid && isPhoneValid) {
+                // 3. Extract inputs before resetting the form
+                const fullName = fullNameInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const selectedSymptom = symptomSelectDropdown.value;
+
+                // 4. Initialize the Google Tag Manager dataLayer array if it doesn't already exist
+                window.dataLayer = window.dataLayer || [];
+
+                // 5. Push the structured GTM event dataLayer object exactly as requested
+                window.dataLayer.push({
+                    event: "consultation_form_submitted",
+                    patient_name: fullName,
+                    phone_number: phone,
+                    symptom: selectedSymptom,
+                    submission_time: new Date().toISOString()
+                });
+
+                // Show visual loading states on the button
+                submitBtn.disabled = true;
+                btnText.style.display = 'none';
+                btnLoader.style.display = 'inline-block';
+
+                // 6. Simulate high-performance API request to clinical dashboard
+                setTimeout(() => {
+                    // Update thank-you success card message dynamically
+                    const firstName = fullName.split(' ')[0]; // First name
+                    successMsg.innerHTML = `Thank you, <strong>${firstName}</strong>! Your urgent orthopedic slot is reserved. A nurse coordinator will contact you at <strong>${phone}</strong> within 15 minutes to confirm details.`;
+
+                    // 7. Reset the form inputs
+                    appointmentForm.reset();
+
+                    // Restore submit button state
+                    submitBtn.disabled = false;
+                    btnText.style.display = 'inline-block';
+                    btnLoader.style.display = 'none';
+
+                    // Slide the success thank-you overlay into active view
+                    formSuccessOverlay.classList.add('active');
+
+                    // 8. Log the dataLayer contents to the browser console for GTM validation
+                    console.log(window.dataLayer);
+                }, 1500);
+            }
+        });
+
+        function resetForm() {
+            formSuccessOverlay.classList.remove('active');
+            // Reset active card to Knee
+            const firstCard = document.querySelector('.symptom-card[data-symptom="knee"]');
+            if (firstCard) firstCard.click();
+        }
+
+        // --- 4. Patients Review Testimonial Slider ---
+        const testimonials = document.querySelectorAll('.testimonial-slide');
+        const wrapper = document.getElementById('testimonialWrapper');
+        const dots = document.querySelectorAll('.slider-dot');
+        const prevBtn = document.getElementById('prevSlide');
+        const nextBtn = document.getElementById('nextSlide');
+        let currentSlide = 0;
+        let sliderInterval;
+
+        function showSlide(index) {
+            if (index >= testimonials.length) currentSlide = 0;
+            else if (index < 0) currentSlide = testimonials.length - 1;
+            else currentSlide = index;
+
+            wrapper.style.transform = `translateX(-${currentSlide * 100}%)`;
+
+            // Update active dot indicator
+            dots.forEach((dot, idx) => {
+                if (idx === currentSlide) dot.classList.add('active');
+                else dot.classList.remove('active');
+            });
+        }
+
+        function nextSlide() {
+            showSlide(currentSlide + 1);
+        }
+
+        function prevSlide() {
+            showSlide(currentSlide - 1);
+        }
+
+        // Event Listeners for review dots & arrows
+        nextBtn.addEventListener('click', () => {
+            nextSlide();
+            resetAutoplay();
+        });
+
+        prevBtn.addEventListener('click', () => {
+            prevSlide();
+            resetAutoplay();
+        });
+
+        dots.forEach(dot => {
+            dot.addEventListener('click', (e) => {
+                const targetIdx = parseInt(e.target.getAttribute('data-slide'));
+                showSlide(targetIdx);
+                resetAutoplay();
+            });
+        });
+
+        // Automate review cycling every 5 seconds
+        function startAutoplay() {
+            sliderInterval = setInterval(nextSlide, 5000);
+        }
+
+        function resetAutoplay() {
+            clearInterval(sliderInterval);
+            startAutoplay();
+        }
+
+        startAutoplay();
+
+        // --- 5. FAQ Accordion Mechanism ---
+        const faqItems = document.querySelectorAll('.faq-item');
+
+        faqItems.forEach(item => {
+            const header = item.querySelector('.faq-header');
+            const body = item.querySelector('.faq-body');
+
+            header.addEventListener('click', () => {
+                const isActive = item.classList.contains('active');
+
+                // Collapse all FAQs
+                faqItems.forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                    otherItem.querySelector('.faq-body').style.maxHeight = null;
+                });
+
+                if (!isActive) {
+                    item.classList.add('active');
+                    // Compute content scrollHeight for perfect transition fluid effect
+                    body.style.maxHeight = body.scrollHeight + "px";
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>
